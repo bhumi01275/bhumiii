@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>To My Love ♡</title>
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cardo:ital@0;1&display=swap)" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#faf7f2;
+      --ink:#2b2b2b;
+      --accent:#c0392b;
+      --sep:#e7e0d7;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--paper);color:var(--ink)}
+    .wrap{
+      max-width:760px;margin:0 auto;padding:28px 18px 64px;
+    }
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px;
+    }
+    .seal{
+      background:var(--accent);color:#fff;border-radius:999px;
+      font-family:'Playfair Display',serif;font-weight:700;font-size:14px;
+      padding:8px 12px;letter-spacing:.06em
+    }
+    .back{
+      font-size:14px;color:#7a6a5d;text-decoration:underline;
+    }
+    .paper{
+      background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.07);
+      border:1px solid var(--sep);padding:40px 26px;border-radius:8px;position:relative;
+      overflow:hidden
+    }
+    .paper::after{
+      content:"";position:absolute;inset:0;background:
+        repeating-linear-gradient(transparent,transparent 28px, #f6f1ea 29px, #f6f1ea 30px);
+      opacity:.7;pointer-events:none
+    }
+    h1{
+      font-family:'Playfair Display',serif;font-size:clamp(28px,6vw,44px);
+      margin:0 0 10px
+    }
+    .date{color:#8a7b6f;font-size:14px;margin-bottom:22px}
+    .letter{
+      font-family:'Cardo',serif;font-size:19px;line-height:1.8;position:relative;z-index:1;
+      white-space:pre-wrap
+    }
+    .sig{
+      margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:22px
+    }
+    .footer{
+      margin-top:18px;color:#8a7b6f;font-size:13px;text-align:center
+    }
+    .type{
+      border-right:2px solid var(--accent);animation:caret .9s steps(1) infinite
+    }
+    @keyframes caret{50%{border-color:transparent}}
+    .photos{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:18px
+    }
+    .photos img{width:100%;height:120px;object-fit:cover;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .btns{display:flex;gap:10px;margin-top:16px}
+    .btn{
+      background:#000;color:#fff;border:none;border-radius:4px;padding:10px 14px;cursor:pointer
+    }
+    .btn.ghost{
+      background:#fff;border:1px solid #bbb;color:#333
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="seal">For You ♡ </div>
+    </header>
+
+    <div class="paper">
+      <h1>To My Favorite Person ♡</h1>
+      <div class="date" id="today"></div>
+
+      <div id="letter" class="letter type"></div>
+
+      <div class="btns">
+        <button class="btn" id="replay">Replay</button>
+        <button class="btn ghost" id="revealPhotos">Reveal Photos</button>
+      </div>
+
+      <div id="photos" class="photos" style="display:none">
+        <!-- Replace with your photos -->
+        <img src="C:\Users\Chauhan Bhumi\Pictures\bdayyyy\bday5.jpeg" alt="Memory 1">
+        <img src="C:\Users\Chauhan Bhumi\Pictures\bdayyyy\bday6.jpeg" alt="Memory 2">
+        <img src="C:\Users\Chauhan Bhumi\Pictures\bdayyyy\bday2.jpeg" alt="Memory 3">
+        <img src="C:\Users\Chauhan Bhumi\Pictures\bdayyyy\bday4.jpeg" alt="Memory 4">
+      </div>
+
+      <div class="sig">Always, Me ♡</div>
+    </div>
+
+    <div class="footer">Made with so much love, just for you ♡</div> 
+  </div>
+
+  <script>
+    // Set today's date nicely
+    const dateEl = document.getElementById('today');
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    dateEl.textContent = fmt.format(now);
+
+    // Typewriter text (edit message below)
+    const message = `
+Happyy Birthdayy to the man who owns my heart.❤️
+
+You are the most beautiful part of my life,
+        and every moment with you feels special.
+        Thank you for loving me, supporting me,
+        and making me smile even on difficult days.
+        I am so lucky to have you in my life.
+
+        On your birthday, i want you to know that you are not just my boyfriend 
+        you are my best friend, my happiness 
+        and my favorite person. 
+        I wish you endless success, good health, 
+        and all the happiness in the world.
+
+        Every day with you is a gift and
+       I am greateful for every smile, hug and
+       memory we share. May your birthday be as amazing as you are.
+
+       No matter where life takes us,
+        my heart will always choose you.
+        Thank you for being you.
+        Ilove you more than words can express.
+        Happy Birthday My Handsome Man!❤️🎂
+  
+            love you more everydayy forever.❤️
+
+— Your bhumii.`;
+
+    const el = document.getElementById('letter');
+    const speed = 25; // ms per character
+    let idx = 0, timer;
+
+    function type() {
+      if (idx <= message.length) {
+        el.textContent = message.slice(0, idx);
+        idx++;
+        timer = setTimeout(type, speed);
+      } else {
+        el.classList.remove('type'); // stop caret after finish
+      }
+    }
+    function replay(){
+      clearTimeout(timer);
+      idx = 0;
+      el.classList.add('type');
+      el.textContent = '';
+      type();
+    }
+    document.getElementById('replay').addEventListener('click', replay);
+    document.getElementById('revealPhotos').addEventListener('click', ()=>{
+      const ph = document.getElementById('photos');
+      ph.style.display = ph.style.display==='none' ? 'grid' : 'none';
+    });
+    // Autoplay on load
+    window.addEventListener('load', type);
+  </script>
+</body>
+</html>
